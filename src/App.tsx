@@ -42,6 +42,7 @@ export default function App() {
     ];
   });
   const [syncing, setSyncing] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState(false);
   const [dataLoaded, setDataLoaded] = useState(false);
   const [viewExcelOnly, setViewExcelOnly] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
@@ -152,7 +153,7 @@ CREATE POLICY "Users can view own logs" ON user_activity_logs FOR SELECT USING (
 
     const timer = setTimeout(() => {
       saveData();
-    }, 1500);
+    }, 300);
 
     return () => clearTimeout(timer);
   }, [customers, templates, session, dataLoaded]);
@@ -216,11 +217,13 @@ CREATE POLICY "Users can view own logs" ON user_activity_logs FOR SELECT USING (
         
       if (error) throw error;
       lastSavedData.current = currentDataStr;
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 2000);
     } catch (error: any) {
-      if (error?.code === '42P01' || error?.code === 'PGRST204' || error?.code === '42501' || error?.code === '23505' || error?.message?.toLowerCase().includes('does not exist') || error?.message?.toLowerCase().includes('could not find') || error?.message?.toLowerCase().includes('policy')) {
+      console.error('Error saving data:', error);
+      if (error?.code === '42P01' || error?.code === 'PGRST204' || error?.code === '42501' || error?.code === '23505' || error?.code === '42703' || error?.message?.toLowerCase().includes('does not exist') || error?.message?.toLowerCase().includes('could not find') || error?.message?.toLowerCase().includes('policy')) {
         setShowSqlSetup(true);
       } else {
-        console.error('Error saving data', error);
         setSyncError(`Error ${error?.code || ''}: ${error?.message || 'Failed to save data to Supabase.'}`);
       }
     } finally {
@@ -276,11 +279,29 @@ CREATE POLICY "Users can view own logs" ON user_activity_logs FOR SELECT USING (
             <Users className="w-5 h-5 text-white" />
           </div>
           <span className="text-lg font-bold text-slate-800 tracking-tight hidden sm:block">WhatsApp CRM</span>
-          {syncing && (
-            <span className="ml-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 bg-slate-50 px-2 py-1 rounded-md border border-slate-100">
-              <Loader2 className="w-3 h-3 animate-spin" /> Saving...
-            </span>
-          )}
+          <AnimatePresence mode="wait">
+            {syncing ? (
+              <motion.span 
+                key="saving"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                className="ml-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 bg-slate-50 px-2 py-1 rounded-md border border-slate-100"
+              >
+                <Loader2 className="w-3 h-3 animate-spin" /> Saving...
+              </motion.span>
+            ) : saveSuccess ? (
+              <motion.span 
+                key="saved"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                className="ml-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md border border-emerald-100"
+              >
+                <CheckCircle className="w-3 h-3" /> Saved
+              </motion.span>
+            ) : null}
+          </AnimatePresence>
         </div>
         <div className="flex items-center gap-3">
           <div 
