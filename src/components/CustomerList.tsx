@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Customer, MessageTemplate } from "../types";
-import { Send, Phone, User, Search, ExternalLink } from "lucide-react";
+import { Send, Phone, User, Search, ExternalLink, XCircle, Plus, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "../lib/utils";
 import { logActivity } from "../lib/supabase";
@@ -10,11 +10,13 @@ export function CustomerList({
   templates,
   showAdvancedTabs,
   onUpdateStatus,
+  onAddCustomer,
 }: {
   customers: Customer[];
   templates: MessageTemplate[];
   showAdvancedTabs?: boolean;
   onUpdateStatus: (id: string, status: "pending" | "sent" | "completed" | "canceled") => void;
+  onAddCustomer?: (customer: Customer) => void;
 }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [templateIds, setTemplateIds] = useState<{ pending: string; sent: string; completed: string; canceled: string }>({ pending: "", sent: "", completed: "", canceled: "" });
@@ -22,6 +24,8 @@ export function CustomerList({
   const [activeTab, setActiveTab] = useState<"pending" | "sent" | "completed" | "canceled">("pending");
   const [currentPage, setCurrentPage] = useState(1);
   const [actionCustomer, setActionCustomer] = useState<Customer | null>(null);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [newCustomer, setNewCustomer] = useState({ name: "", phone: "", amount: "" });
 
   // If advanced tabs are disabled, ensure we aren't stuck on them
   if (!showAdvancedTabs && (activeTab === "completed" || activeTab === "canceled")) {
@@ -145,6 +149,15 @@ export function CustomerList({
               />
             </div>
           </div>
+          {onAddCustomer && (
+            <button
+              onClick={() => setShowAddModal(true)}
+              className="inline-flex items-center gap-2 px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold rounded-lg transition-colors whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              إضافة عميل
+            </button>
+          )}
         </div>
       </div>
 
@@ -263,13 +276,22 @@ export function CustomerList({
                   </td>
                   <td className="px-6 py-4 text-right">
                     {activeTab === "pending" && (
-                      <button
-                        onClick={() => handleSendWhatsApp(customer)}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all shadow-sm opacity-90 group-hover:opacity-100 bg-emerald-500 hover:bg-emerald-600 text-white"
-                      >
-                        <Send className="w-3 h-3" />
-                        WhatsApp
-                      </button>
+                      <div className="flex items-center justify-end gap-2 opacity-90 group-hover:opacity-100 transition-opacity">
+                        <button
+                          onClick={() => handleSendWhatsApp(customer)}
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-colors shadow-sm bg-emerald-500 hover:bg-emerald-600 text-white"
+                        >
+                          <Send className="w-3 h-3" />
+                          WhatsApp
+                        </button>
+                        <button
+                          onClick={() => onUpdateStatus(customer.id, "canceled")}
+                          className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-bold transition-colors shadow-sm bg-red-50 hover:bg-red-100 text-red-600 border border-red-200"
+                          title="إلغاء (Cancel)"
+                        >
+                          <XCircle className="w-3 h-3" />
+                        </button>
+                      </div>
                     )}
                     {activeTab === "sent" && (
                       <button
@@ -357,6 +379,83 @@ export function CustomerList({
                 className="flex-1 py-2.5 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition-colors shadow-sm shadow-blue-500/20"
               >
                 Approved (مكتمل)
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+      {showAddModal && (
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowAddModal(false)}>
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-200"
+          >
+            <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+              <h3 className="text-lg font-bold text-slate-800">إضافة عميل (Add Customer)</h3>
+              <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-600 font-bold p-1">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6 flex flex-col gap-4">
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Full Name</label>
+                <input 
+                  type="text" 
+                  value={newCustomer.name}
+                  onChange={e => setNewCustomer(prev => ({...prev, name: e.target.value}))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  placeholder="Enter name..."
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Phone Number</label>
+                <input 
+                  type="text" 
+                  value={newCustomer.phone}
+                  onChange={e => setNewCustomer(prev => ({...prev, phone: e.target.value}))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  placeholder="e.g. 01012345678"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Amount (Optional)</label>
+                <input 
+                  type="text" 
+                  value={newCustomer.amount}
+                  onChange={e => setNewCustomer(prev => ({...prev, amount: e.target.value}))}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  placeholder="e.g. 500"
+                />
+              </div>
+            </div>
+            <div className="p-6 bg-slate-50 flex gap-3 justify-end border-t border-slate-100">
+              <button
+                onClick={() => setShowAddModal(false)}
+                className="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold rounded-xl transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                disabled={!newCustomer.name || !newCustomer.phone}
+                onClick={() => {
+                  if (onAddCustomer && newCustomer.name && newCustomer.phone) {
+                    onAddCustomer({
+                      id: crypto.randomUUID(),
+                      name: newCustomer.name,
+                      phone: newCustomer.phone,
+                      amount: newCustomer.amount || undefined,
+                      status: "pending"
+                    });
+                    setNewCustomer({ name: "", phone: "", amount: "" });
+                    setShowAddModal(false);
+                  }
+                }}
+                className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Add Customer
               </button>
             </div>
           </motion.div>

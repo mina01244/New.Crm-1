@@ -24,6 +24,6 @@ export const logActivity = async (actionType: string, details: any = {}) => {
       details: details
     });
   } catch (error) {
-    console.error('Error logging activity:', error);
+    console.warn('Error logging activity:', error);
   }
 };

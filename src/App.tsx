@@ -189,7 +189,7 @@ CREATE POLICY "Users can view own logs" ON user_activity_logs FOR SELECT USING (
       if (error?.code === '42P01' || error?.code === 'PGRST204' || error?.code === '42501' || error?.message?.toLowerCase().includes('does not exist') || error?.message?.toLowerCase().includes('could not find') || error?.message?.toLowerCase().includes('policy')) {
         setShowSqlSetup(true);
       } else {
-        console.error('Error loading data', error);
+        console.warn('Error loading data:', error);
       }
       setDataLoaded(true);
     } finally {
@@ -220,7 +220,7 @@ CREATE POLICY "Users can view own logs" ON user_activity_logs FOR SELECT USING (
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 2000);
     } catch (error: any) {
-      console.error('Error saving data:', error);
+      console.warn('Error saving data:', error);
       if (error?.code === '42P01' || error?.code === 'PGRST204' || error?.code === '42501' || error?.code === '23505' || error?.code === '42703' || error?.message?.toLowerCase().includes('does not exist') || error?.message?.toLowerCase().includes('could not find') || error?.message?.toLowerCase().includes('policy')) {
         setShowSqlSetup(true);
       } else {
@@ -462,6 +462,10 @@ CREATE POLICY "Users can view own logs" ON user_activity_logs FOR SELECT USING (
               onUpdateStatus={(id, status) => {
                 setCustomers(prev => prev.map(c => c.id === id ? { ...c, status } : c));
                 logActivity('STATUS_UPDATED', { customerId: id, newStatus: status });
+              }}
+              onAddCustomer={(customer) => {
+                setCustomers(prev => [customer, ...prev]);
+                logActivity('CUSTOMER_ADDED_MANUALLY', { customerId: customer.id });
               }}
             />
           </div>
