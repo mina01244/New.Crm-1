@@ -294,13 +294,22 @@ export function CustomerList({
                       </div>
                     )}
                     {activeTab === "sent" && (
-                      <button
-                        onClick={() => setActionCustomer(customer)}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all shadow-sm opacity-90 group-hover:opacity-100 bg-slate-800 hover:bg-slate-900 text-white"
-                      >
-                        <ExternalLink className="w-3 h-3" />
-                        إجراء (Action)
-                      </button>
+                      <div className="flex items-center justify-end gap-2 opacity-90 group-hover:opacity-100 transition-opacity">
+                        <button
+                          onClick={() => handleSendWhatsApp(customer)}
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-colors shadow-sm bg-emerald-500 hover:bg-emerald-600 text-white"
+                        >
+                          <Send className="w-3 h-3" />
+                          WhatsApp
+                        </button>
+                        <button
+                          onClick={() => setActionCustomer(customer)}
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all shadow-sm bg-slate-800 hover:bg-slate-900 text-white"
+                        >
+                          <ExternalLink className="w-3 h-3" />
+                          إجراء (Action)
+                        </button>
+                      </div>
                     )}
                     {(activeTab === "completed" || activeTab === "canceled") && (
                        <span className="text-xs font-medium text-slate-400">-</span>
