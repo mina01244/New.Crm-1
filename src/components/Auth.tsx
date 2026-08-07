@@ -48,7 +48,7 @@ export function Auth({ onAuthSuccess }: { onAuthSuccess: () => void }) {
         className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-slate-100"
       >
         <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-sm mb-4">
+          <div className="w-12 h-12 bg-cyan-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-sm mb-4">
             W
           </div>
           <h2 className="text-2xl font-bold text-slate-900">
@@ -62,13 +62,13 @@ export function Auth({ onAuthSuccess }: { onAuthSuccess: () => void }) {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-red-50 text-red-600 rounded-lg text-sm font-medium border border-red-100">
+          <div className="mb-4 p-3 bg-rose-50 text-rose-600 rounded-lg text-sm font-medium border border-rose-100">
             {error}
           </div>
         )}
 
         {message && (
-          <div className="mb-4 p-3 bg-emerald-50 text-emerald-600 rounded-lg text-sm font-medium border border-emerald-100">
+          <div className="mb-4 p-3 bg-cyan-50 text-cyan-600 rounded-lg text-sm font-medium border border-cyan-100">
             {message}
           </div>
         )}
@@ -87,7 +87,7 @@ export function Auth({ onAuthSuccess }: { onAuthSuccess: () => void }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-colors"
+                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-colors"
                 placeholder="you@example.com"
               />
             </div>
@@ -106,7 +106,7 @@ export function Auth({ onAuthSuccess }: { onAuthSuccess: () => void }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-colors"
+                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-colors"
                 placeholder="••••••••"
                 minLength={6}
               />
@@ -116,7 +116,7 @@ export function Auth({ onAuthSuccess }: { onAuthSuccess: () => void }) {
           <button
             type="submit"
             disabled={loading}
-            className="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
+            className="mt-4 w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-bold py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : isSignUp ? "Sign Up" : "Sign In"}
           </button>

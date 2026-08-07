@@ -118,7 +118,7 @@ export function CustomerList({
               placeholder="Search by name or phone..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 bg-slate-50 text-slate-800 placeholder:text-slate-400"
+              className="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 bg-slate-50 text-slate-800 placeholder:text-slate-400"
             />
             <div className="absolute left-3 top-2.5 text-slate-400">
               <Search className="w-4 h-4" />
@@ -127,7 +127,7 @@ export function CustomerList({
           <select
             value={templateIds[activeTab]}
             onChange={(e) => setTemplateIds(prev => ({ ...prev, [activeTab]: e.target.value }))}
-            className="w-full sm:w-auto bg-slate-50 border border-slate-200 text-slate-600 text-xs rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 cursor-pointer font-medium"
+            className="w-full sm:w-auto bg-slate-50 border border-slate-200 text-slate-600 text-xs rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 cursor-pointer font-medium"
           >
             <option value="">No Template (Empty)</option>
             {templates.map((t) => (
@@ -144,7 +144,7 @@ export function CustomerList({
                 type="text"
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value.replace(/[^\d]/g, ""))}
-                className="w-16 pl-5 pr-2 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 bg-slate-50 text-slate-800"
+                className="w-16 pl-5 pr-2 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 bg-slate-50 text-slate-800"
                 placeholder="20"
               />
             </div>
@@ -165,24 +165,25 @@ export function CustomerList({
         <button
           className={cn(
             "px-4 py-3 text-sm font-bold border-b-2 transition-colors flex items-center gap-2",
-            activeTab === "pending" ? "border-emerald-500 text-emerald-700" : "border-transparent text-slate-500 hover:text-slate-700"
+            activeTab === "pending" ? "border-cyan-500 text-cyan-700" : "border-transparent text-slate-500 hover:text-slate-700"
           )}
           onClick={() => handleTabChange("pending")}
         >
           Pending (قيد الانتظار)
-          <span className={cn("text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600", activeTab === "pending" && "bg-emerald-100 text-emerald-700")}>
+          <span className={cn("text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600", activeTab === "pending" && "bg-cyan-100 text-cyan-700")}>
             {pendingCount}
           </span>
         </button>
         <button
           className={cn(
             "px-4 py-3 text-sm font-bold border-b-2 transition-colors flex items-center gap-2",
-            activeTab === "sent" ? "border-emerald-500 text-emerald-700" : "border-transparent text-slate-500 hover:text-slate-700"
+            activeTab === "sent" ? "border-purple-500 text-purple-700" : "border-transparent text-slate-500 hover:text-slate-700"
           )}
           onClick={() => handleTabChange("sent")}
         >
           تم إعلانه (Announced)
-                    <span className={cn("text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600", activeTab === "sent" && "bg-emerald-100 text-emerald-700")}>
+          
+          <span className={cn("text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600", activeTab === "sent" && "bg-purple-100 text-purple-700")}>
             {sentCount}
           </span>
         </button>
@@ -191,24 +192,24 @@ export function CustomerList({
             <button
               className={cn(
                 "px-4 py-3 text-sm font-bold border-b-2 transition-colors flex items-center gap-2",
-                activeTab === "completed" ? "border-emerald-500 text-emerald-700" : "border-transparent text-slate-500 hover:text-slate-700"
+                activeTab === "completed" ? "border-blue-500 text-blue-700" : "border-transparent text-slate-500 hover:text-slate-700"
               )}
               onClick={() => handleTabChange("completed")}
             >
               Completed (مكتمل)
-              <span className={cn("text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600", activeTab === "completed" && "bg-emerald-100 text-emerald-700")}>
+              <span className={cn("text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600", activeTab === "completed" && "bg-blue-100 text-blue-700")}>
                 {completedCount}
               </span>
             </button>
             <button
               className={cn(
                 "px-4 py-3 text-sm font-bold border-b-2 transition-colors flex items-center gap-2",
-                activeTab === "canceled" ? "border-emerald-500 text-emerald-700" : "border-transparent text-slate-500 hover:text-slate-700"
+                activeTab === "canceled" ? "border-rose-500 text-rose-700" : "border-transparent text-slate-500 hover:text-slate-700"
               )}
               onClick={() => handleTabChange("canceled")}
             >
               Canceled (ملغي)
-              <span className={cn("text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600", activeTab === "canceled" && "bg-emerald-100 text-emerald-700")}>
+              <span className={cn("text-[10px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600", activeTab === "canceled" && "bg-rose-100 text-rose-700")}>
                 {canceledCount}
               </span>
             </button>
@@ -244,7 +245,7 @@ export function CustomerList({
                   </td>
                   <td className="px-6 py-4 font-mono text-sm text-slate-600">
                     {customer.amount ? (
-                      <span className="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+                      <span className="font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-md border border-cyan-100">
                         {customer.amount}
                       </span>
                     ) : (
@@ -258,18 +259,18 @@ export function CustomerList({
                         مكتمل
                       </span>
                     ) : customer.status === "canceled" ? (
-                      <span className="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full inline-flex items-center">
-                        <span className="w-1.5 h-1.5 rounded-full bg-red-500 mr-1.5" />
+                      <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full inline-flex items-center">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mr-1.5" />
                         ملغي
                       </span>
                     ) : customer.status === "sent" ? (
-                      <span className="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full inline-flex items-center">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5" />
+                      <span className="text-[10px] font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full inline-flex items-center">
+                        <span className="w-1.5 h-1.5 rounded-full bg-purple-500 mr-1.5" />
                         تم إعلانه
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full inline-flex items-center">
-                        <span className="w-1.5 h-1.5 rounded-full bg-slate-400 mr-1.5" />
+                      <span className="text-[10px] font-bold bg-cyan-100 text-cyan-700 px-2 py-0.5 rounded-full inline-flex items-center">
+                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 mr-1.5" />
                         قيد الانتظار
                       </span>
                     )}
@@ -279,14 +280,14 @@ export function CustomerList({
                       <div className="flex items-center justify-end gap-2 opacity-90 group-hover:opacity-100 transition-opacity">
                         <button
                           onClick={() => handleSendWhatsApp(customer)}
-                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-colors shadow-sm bg-emerald-500 hover:bg-emerald-600 text-white"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-colors shadow-sm bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white"
                         >
                           <Send className="w-3 h-3" />
                           WhatsApp
                         </button>
                         <button
                           onClick={() => onUpdateStatus(customer.id, "canceled")}
-                          className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-bold transition-colors shadow-sm bg-red-50 hover:bg-red-100 text-red-600 border border-red-200"
+                          className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-bold transition-colors shadow-sm bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200"
                           title="إلغاء (Cancel)"
                         >
                           <XCircle className="w-3 h-3" />
@@ -297,7 +298,7 @@ export function CustomerList({
                       <div className="flex items-center justify-end gap-2 opacity-90 group-hover:opacity-100 transition-opacity">
                         <button
                           onClick={() => handleSendWhatsApp(customer)}
-                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-colors shadow-sm bg-emerald-500 hover:bg-emerald-600 text-white"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-colors shadow-sm bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white"
                         >
                           <Send className="w-3 h-3" />
                           WhatsApp
@@ -365,7 +366,7 @@ export function CustomerList({
                 {actionCustomer.amount && (
                   <div className="flex justify-between items-center">
                     <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Amount</span>
-                    <span className="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">{actionCustomer.amount}</span>
+                    <span className="font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-md border border-cyan-100">{actionCustomer.amount}</span>
                   </div>
                 )}
               </div>
@@ -376,7 +377,7 @@ export function CustomerList({
                   onUpdateStatus(actionCustomer.id, "canceled");
                   setActionCustomer(null);
                 }}
-                className="flex-1 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 font-bold rounded-xl transition-colors border border-red-200"
+                className="flex-1 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-xl transition-colors border border-rose-200"
               >
                 Cancel (ملغي)
               </button>
@@ -415,7 +416,7 @@ export function CustomerList({
                   type="text" 
                   value={newCustomer.name}
                   onChange={e => setNewCustomer(prev => ({...prev, name: e.target.value}))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500"
                   placeholder="Enter name..."
                 />
               </div>
@@ -425,7 +426,7 @@ export function CustomerList({
                   type="text" 
                   value={newCustomer.phone}
                   onChange={e => setNewCustomer(prev => ({...prev, phone: e.target.value}))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500"
                   placeholder="e.g. 01012345678"
                 />
               </div>
@@ -435,7 +436,7 @@ export function CustomerList({
                   type="text" 
                   value={newCustomer.amount}
                   onChange={e => setNewCustomer(prev => ({...prev, amount: e.target.value}))}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500"
                   placeholder="e.g. 500"
                 />
               </div>
@@ -462,7 +463,7 @@ export function CustomerList({
                     setShowAddModal(false);
                   }
                 }}
-                className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-bold rounded-xl transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Add Customer
               </button>

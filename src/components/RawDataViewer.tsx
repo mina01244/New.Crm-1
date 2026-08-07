@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { Customer } from "../types";
-import { Pin, ArrowLeft, ArrowRight, Settings2 } from "lucide-react";
+import { Pin, ArrowLeft, ArrowRight, Settings2, Download } from "lucide-react";
 import { cn } from "../lib/utils";
+import * as XLSX from "xlsx";
 
 export function RawDataViewer({ customers }: { customers: Customer[] }) {
   // Extract all unique columns
@@ -68,17 +69,64 @@ export function RawDataViewer({ customers }: { customers: Customer[] }) {
   const orderedUnpinned = columnOrder.filter(c => !pinnedColumns.has(c));
   const finalDisplayOrder = [...orderedPinned, ...orderedUnpinned];
 
+  const handleExportExcel = () => {
+    if (customers.length === 0) return;
+
+    // Get all unique columns to ensure all data is exported
+    const allKeys = new Set<string>();
+    allKeys.add("name");
+    allKeys.add("phone");
+    allKeys.add("amount");
+    allKeys.add("status");
+    allKeys.add("sourceFile");
+    
+    customers.forEach(c => {
+      Object.keys(c).forEach(k => {
+        if (!['id'].includes(k)) {
+          allKeys.add(k);
+        }
+      });
+    });
+
+    const header = Array.from(allKeys);
+    
+    // Map data to the headers
+    const data = customers.map(c => {
+      const row: Record<string, any> = {};
+      header.forEach(k => {
+        row[k] = c[k] || '';
+      });
+      return row;
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(data, { header });
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Customers Data");
+    XLSX.writeFile(workbook, "CRM_Data_Export.xlsx");
+  };
+
   return (
     <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col max-h-[700px]">
       <div className="p-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
         <h2 className="font-bold text-slate-800">Raw Excel Data View</h2>
-        <button 
-          onClick={() => setShowSettings(!showSettings)}
-          className={cn("px-3 py-1.5 text-sm font-medium rounded-lg border transition-colors flex items-center gap-2", showSettings ? "bg-emerald-50 border-emerald-200 text-emerald-700" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50")}
-        >
-          <Settings2 className="w-4 h-4" />
-          Column Settings
-        </button>
+        <div className="flex items-center gap-2">
+          {customers.length > 0 && (
+            <button
+              onClick={handleExportExcel}
+              className="px-3 py-1.5 text-sm font-bold rounded-lg border transition-colors flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white shadow-sm border-cyan-600"
+            >
+              <Download className="w-4 h-4" />
+              Download Excel
+            </button>
+          )}
+          <button 
+            onClick={() => setShowSettings(!showSettings)}
+            className={cn("px-3 py-1.5 text-sm font-medium rounded-lg border transition-colors flex items-center gap-2", showSettings ? "bg-cyan-50 border-cyan-200 text-cyan-700" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50")}
+          >
+            <Settings2 className="w-4 h-4" />
+            Column Settings
+          </button>
+        </div>
       </div>
 
       {showSettings && (
@@ -87,7 +135,7 @@ export function RawDataViewer({ customers }: { customers: Customer[] }) {
           <div className="flex flex-wrap gap-2">
             {columnOrder.map(col => (
               <div key={col} className="flex items-center gap-1 bg-white border border-slate-200 rounded-md p-1 pr-2 shadow-sm">
-                <button onClick={() => togglePin(col)} className={cn("p-1 rounded hover:bg-slate-100", pinnedColumns.has(col) ? "text-emerald-600" : "text-slate-400")}>
+                <button onClick={() => togglePin(col)} className={cn("p-1 rounded hover:bg-slate-100", pinnedColumns.has(col) ? "text-cyan-600" : "text-slate-400")}>
                   <Pin className="w-3 h-3" />
                 </button>
                 <span className="text-xs font-medium text-slate-700">{col}</span>
@@ -124,7 +172,7 @@ export function RawDataViewer({ customers }: { customers: Customer[] }) {
                     key={col} 
                     className={cn(
                       "px-6 py-3 text-xs font-bold uppercase tracking-wider border-b border-r border-slate-200 bg-slate-50 whitespace-nowrap",
-                      isPinned ? "sticky z-30 text-emerald-700 bg-emerald-50/90 backdrop-blur-sm shadow-[1px_0_0_0_#e2e8f0]" : "text-slate-500"
+                      isPinned ? "sticky z-30 text-cyan-700 bg-cyan-50/90 backdrop-blur-sm shadow-[1px_0_0_0_#e2e8f0]" : "text-slate-500"
                     )}
                     style={isPinned ? { left: idx * 200, minWidth: 200, maxWidth: 200 } : { minWidth: 150 }}
                   >
@@ -147,7 +195,7 @@ export function RawDataViewer({ customers }: { customers: Customer[] }) {
                       key={col} 
                       className={cn(
                         "px-6 py-3 text-sm border-r border-slate-100 truncate",
-                        isPinned ? "sticky z-10 bg-emerald-50/30 backdrop-blur-sm shadow-[1px_0_0_0_#e2e8f0] font-medium text-slate-800" : "text-slate-600"
+                        isPinned ? "sticky z-10 bg-cyan-50/30 backdrop-blur-sm shadow-[1px_0_0_0_#e2e8f0] font-medium text-slate-800" : "text-slate-600"
                       )}
                       style={isPinned ? { left: colIdx * 200, minWidth: 200, maxWidth: 200 } : { minWidth: 150 }}
                       title={String(c[col] || '')}

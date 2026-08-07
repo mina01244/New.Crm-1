@@ -175,8 +175,8 @@ export function Uploader({
           className={cn(
             buttonClassName || "flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-all shadow-sm",
             !buttonClassName ? (success
-              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-              : "bg-emerald-600 hover:bg-emerald-700 text-white") : ""
+              ? "bg-cyan-50 text-cyan-700 border border-cyan-200"
+              : "bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white") : ""
           )}
         >
           {success ? (
@@ -207,7 +207,7 @@ export function Uploader({
             >
               <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
                 <div className="flex items-center gap-3">
-                  <Table className="w-5 h-5 text-emerald-600" />
+                  <Table className="w-5 h-5 text-cyan-600" />
                   <h3 className="text-lg font-bold text-slate-800">تعيين بيانات الإكسل (Map Excel Data)</h3>
                 </div>
                 <button onClick={() => setMappingData(null)} className="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-colors">
@@ -221,7 +221,7 @@ export function Uploader({
                   <select 
                     value={mappingData.headerRowIndex}
                     onChange={(e) => setMappingData({ ...mappingData, headerRowIndex: Number(e.target.value) })}
-                    className="w-full rounded-lg border-slate-200 bg-white text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 py-2 px-3"
+                    className="w-full rounded-lg border-slate-200 bg-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 py-2 px-3"
                   >
                     {mappingData.rawData.slice(0, 20).map((_, idx) => (
                       <option key={idx} value={idx}>Row {idx + 1}</option>
@@ -233,7 +233,7 @@ export function Uploader({
                   <select 
                     value={mappingData.nameColIndex}
                     onChange={(e) => setMappingData({ ...mappingData, nameColIndex: Number(e.target.value) })}
-                    className="w-full rounded-lg border-slate-200 bg-white text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 py-2 px-3"
+                    className="w-full rounded-lg border-slate-200 bg-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 py-2 px-3"
                   >
                     <option value={-1}>-- Ignore (تجاهل) --</option>
                     {Array.from({ length: maxCols }).map((_, idx) => (
@@ -248,7 +248,7 @@ export function Uploader({
                   <select 
                     value={mappingData.phoneColIndex}
                     onChange={(e) => setMappingData({ ...mappingData, phoneColIndex: Number(e.target.value) })}
-                    className="w-full rounded-lg border-slate-200 bg-white text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 py-2 px-3"
+                    className="w-full rounded-lg border-slate-200 bg-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 py-2 px-3"
                   >
                     <option value={-1}>-- Ignore (تجاهل) --</option>
                     {Array.from({ length: maxCols }).map((_, idx) => (
@@ -263,7 +263,7 @@ export function Uploader({
                   <select 
                     value={mappingData.amountColIndex}
                     onChange={(e) => setMappingData({ ...mappingData, amountColIndex: Number(e.target.value) })}
-                    className="w-full rounded-lg border-slate-200 bg-white text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 py-2 px-3"
+                    className="w-full rounded-lg border-slate-200 bg-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 py-2 px-3"
                   >
                     <option value={-1}>-- Ignore (تجاهل) --</option>
                     {Array.from({ length: maxCols }).map((_, idx) => (
@@ -292,7 +292,7 @@ export function Uploader({
                           return (
                             <th key={colIndex} className={cn(
                               "px-4 py-3 bg-slate-50 border-b border-r border-slate-200 text-xs font-bold whitespace-nowrap",
-                              label ? "text-emerald-700 bg-emerald-50" : "text-slate-500"
+                              label ? "text-cyan-700 bg-cyan-50" : "text-slate-500"
                             )}>
                               <div className="flex flex-col">
                                 <span className="text-slate-400 mb-1">Col {colIndex + 1}</span>
@@ -321,7 +321,7 @@ export function Uploader({
                                 <td key={colIndex} className={cn(
                                   "px-4 py-2 border-b border-r border-slate-100 text-sm whitespace-nowrap max-w-[200px] truncate",
                                   isHeader ? "font-bold text-slate-800" : "text-slate-600",
-                                  (colIndex === mappingData.nameColIndex || colIndex === mappingData.phoneColIndex || colIndex === mappingData.amountColIndex) && "bg-emerald-50/20"
+                                  (colIndex === mappingData.nameColIndex || colIndex === mappingData.phoneColIndex || colIndex === mappingData.amountColIndex) && "bg-cyan-50/20"
                                 )} title={cellValue}>
                                   {cellValue}
                                 </td>
@@ -355,7 +355,7 @@ export function Uploader({
                   </button>
                   <button
                     onClick={handleImport}
-                    className="px-5 py-2.5 rounded-lg text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm"
+                    className="px-5 py-2.5 rounded-lg text-sm font-bold bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white transition-colors shadow-sm"
                   >
                     Import Data
                   </button>

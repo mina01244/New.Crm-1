@@ -40,7 +40,7 @@ export function TemplateManager({
       <div className="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col overflow-hidden">
         <div className="p-5 border-b border-slate-100">
           <h2 className="text-sm font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2">
-            <MessageSquareText className="w-4 h-4 text-emerald-600" />
+            <MessageSquareText className="w-4 h-4 text-cyan-600" />
             Message Templates
           </h2>
           <p className="text-xs text-slate-400 mt-1">
@@ -64,7 +64,7 @@ export function TemplateManager({
               >
                 <button
                   onClick={() => handleDelete(template.id)}
-                  className="absolute top-3 right-3 text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all"
+                  className="absolute top-3 right-3 text-slate-400 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -90,7 +90,7 @@ export function TemplateManager({
                 setNewTemplate({ ...newTemplate, name: e.target.value })
               }
               placeholder="Template Name (e.g., Welcome)"
-              className="w-full bg-white border border-slate-200 rounded px-3 py-2 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all mb-2"
+              className="w-full bg-white border border-slate-200 rounded px-3 py-2 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all mb-2"
             />
             <textarea
               value={newTemplate.content}
@@ -99,13 +99,13 @@ export function TemplateManager({
               }
               placeholder="Message Content. Use [Name] for name and [Amount] for amount."
               rows={3}
-              className="w-full bg-white border border-slate-200 rounded px-3 py-2 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all resize-none"
+              className="w-full bg-white border border-slate-200 rounded px-3 py-2 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all resize-none"
             />
           </div>
           <button
             onClick={handleAddTemplate}
             disabled={!newTemplate.name || !newTemplate.content}
-            className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white rounded text-xs font-bold shadow-sm flex items-center justify-center gap-1 transition-colors"
+            className="w-full py-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 disabled:bg-slate-300 disabled:text-slate-500 text-white rounded text-xs font-bold shadow-sm flex items-center justify-center gap-1 transition-colors"
           >
             <Plus className="w-3 h-3" />
             Add Template

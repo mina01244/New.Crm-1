@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Customer } from "../types";
 import { Session } from "@supabase/supabase-js";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { FileSpreadsheet, Trash2, Users, Database, Clock, Upload, Check, Pencil, DownloadCloud } from "lucide-react";
 import { Uploader } from "./Uploader";
 
@@ -22,6 +22,7 @@ export function UserProfile({
 }) {
   const [editingFile, setEditingFile] = useState<string | null>(null);
   const [newFileName, setNewFileName] = useState("");
+  const [confirmDialog, setConfirmDialog] = useState<{ isOpen: boolean; title: string; message: string; onConfirm: () => void } | null>(null);
 
   // Group customers by sourceFile
   const files = useMemo(() => {
@@ -43,15 +44,27 @@ export function UserProfile({
   }, [customers]);
 
   const handleDeleteFile = (fileName: string) => {
-    if (confirm(`Are you sure you want to delete all data from "${fileName}"? This cannot be undone.`)) {
-      setCustomers(prev => prev.filter(c => (c.sourceFile || "Manual Entry / Unknown File") !== fileName));
-    }
+    setConfirmDialog({
+      isOpen: true,
+      title: "تأكيد الحذف",
+      message: `هل أنت متأكد من حذف جميع بيانات "${fileName}"؟ لا يمكن التراجع عن هذا الإجراء.`,
+      onConfirm: () => {
+        setCustomers(prev => prev.filter(c => (c.sourceFile || "Manual Entry / Unknown File") !== fileName));
+        setConfirmDialog(null);
+      }
+    });
   };
 
   const handleClearAll = () => {
-    if (confirm("Are you sure you want to clear ALL customer data? This cannot be undone.")) {
-      setCustomers([]);
-    }
+    setConfirmDialog({
+      isOpen: true,
+      title: "مسح جميع البيانات",
+      message: "هل أنت متأكد من مسح جميع بيانات العملاء؟ لا يمكن التراجع عن هذا الإجراء.",
+      onConfirm: () => {
+        setCustomers([]);
+        setConfirmDialog(null);
+      }
+    });
   };
 
   const startEditing = (name: string) => {
@@ -81,6 +94,7 @@ export function UserProfile({
   };
 
   return (
+    <>
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -108,20 +122,20 @@ export function UserProfile({
           </div>
           <button 
             onClick={() => setShowAdvancedTabs(!showAdvancedTabs)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${showAdvancedTabs ? 'bg-emerald-500' : 'bg-slate-300'}`}
+            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${showAdvancedTabs ? 'bg-cyan-500' : 'bg-slate-300'}`}
           >
             <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${showAdvancedTabs ? '-translate-x-6' : '-translate-x-1'}`} />
           </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl flex items-center gap-4">
-            <div className="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center">
+          <div className="bg-cyan-50 border border-cyan-100 p-4 rounded-xl flex items-center gap-4">
+            <div className="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-lg flex items-center justify-center">
               <Users className="w-6 h-6" />
             </div>
             <div>
               <p className="text-sm font-bold text-slate-600">إجمالي العملاء</p>
-              <p className="text-2xl font-bold text-emerald-700">{customers.length}</p>
+              <p className="text-2xl font-bold text-cyan-700">{customers.length}</p>
             </div>
           </div>
           <div className="bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-center gap-4">
@@ -149,7 +163,7 @@ export function UserProfile({
             />
             <button 
               onClick={handleClearAll}
-              className="text-xs font-bold text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors border border-red-100"
+              className="text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-lg transition-colors border border-rose-100"
             >
               مسح جميع البيانات
             </button>
@@ -158,9 +172,9 @@ export function UserProfile({
 
         <div className="space-y-3">
           {files.map(f => (
-            <div key={f.name} className="flex flex-col sm:flex-row justify-between sm:items-center p-4 border border-slate-100 rounded-xl hover:border-emerald-200 transition-colors bg-white gap-4 shadow-sm group">
+            <div key={f.name} className="flex flex-col sm:flex-row justify-between sm:items-center p-4 border border-slate-100 rounded-xl hover:border-cyan-200 transition-colors bg-white gap-4 shadow-sm group">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+                <div className="p-2 bg-cyan-50 text-cyan-600 rounded-lg">
                   <FileSpreadsheet className="w-5 h-5" />
                 </div>
                 <div>
@@ -170,14 +184,14 @@ export function UserProfile({
                         type="text" 
                         value={newFileName}
                         onChange={(e) => setNewFileName(e.target.value)}
-                        className="border border-emerald-200 rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-emerald-500/20 text-slate-800 font-bold"
+                        className="border border-cyan-200 rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-cyan-500/20 text-slate-800 font-bold"
                         autoFocus
                         onKeyDown={(e) => {
                           if (e.key === "Enter") saveFileName(f.name);
                           if (e.key === "Escape") setEditingFile(null);
                         }}
                       />
-                      <button onClick={() => saveFileName(f.name)} className="text-emerald-600 hover:text-emerald-700">
+                      <button onClick={() => saveFileName(f.name)} className="text-cyan-600 hover:text-cyan-700">
                         <Check className="w-4 h-4" />
                       </button>
                       <button onClick={() => setEditingFile(null)} className="text-slate-400 hover:text-slate-600 font-bold text-xs">
@@ -189,7 +203,7 @@ export function UserProfile({
                       <h4 className="font-bold text-slate-700">{f.name}</h4>
                       <button 
                         onClick={() => startEditing(f.name)}
-                        className="text-slate-300 hover:text-emerald-600 transition-colors opacity-0 group-hover:opacity-100"
+                        className="text-slate-300 hover:text-cyan-600 transition-colors opacity-0 group-hover:opacity-100"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
@@ -199,7 +213,7 @@ export function UserProfile({
                     <span className="flex items-center gap-1"><Users className="w-3 h-3"/> {f.count} عميل</span>
                     <span className="flex items-center gap-1"><Clock className="w-3 h-3"/> {f.pending} قيد الانتظار</span>
                     {f.unimported > 0 && (
-                       <span className="flex items-center gap-1 text-amber-600 font-bold"> غير مستورد ({f.unimported})</span>
+                       <span className="flex items-center gap-1 text-cyan-600 font-bold"> غير مستورد ({f.unimported})</span>
                     )}
                   </div>
                 </div>
@@ -208,7 +222,7 @@ export function UserProfile({
                 {f.unimported > 0 && (
                   <button 
                     onClick={() => importFile(f.name)}
-                    className="flex items-center gap-2 text-sm text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-lg transition-colors font-bold"
+                    className="flex items-center gap-2 text-sm text-cyan-700 bg-cyan-50 hover:bg-cyan-100 px-3 py-2 rounded-lg transition-colors font-bold"
                   >
                     <DownloadCloud className="w-4 h-4" />
                     استيراد العملاء
@@ -216,7 +230,7 @@ export function UserProfile({
                 )}
                 <button 
                   onClick={() => handleDeleteFile(f.name)}
-                  className="flex items-center gap-2 text-sm text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-2 rounded-lg transition-colors"
+                  className="flex items-center gap-2 text-sm text-rose-500 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-2 rounded-lg transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                   حذف الملف
@@ -233,5 +247,40 @@ export function UserProfile({
         </div>
       </div>
     </motion.div>
+
+    <AnimatePresence>
+      {confirmDialog && confirmDialog.isOpen && (
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-[100] p-4" dir="rtl">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden"
+          >
+            <div className="p-5 border-b border-slate-100">
+              <h3 className="text-lg font-bold text-slate-800">{confirmDialog.title}</h3>
+            </div>
+            <div className="p-5">
+              <p className="text-slate-600 text-sm leading-relaxed">{confirmDialog.message}</p>
+            </div>
+            <div className="p-4 bg-slate-50 border-t border-slate-100 flex gap-3 justify-end">
+              <button
+                onClick={() => setConfirmDialog(null)}
+                className="px-4 py-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold rounded-lg text-sm transition-colors shadow-sm"
+              >
+                إلغاء
+              </button>
+              <button
+                onClick={confirmDialog.onConfirm}
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-sm transition-colors shadow-sm"
+              >
+                تأكيد
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+    </>
   );
 }
