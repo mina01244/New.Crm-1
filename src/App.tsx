@@ -37,8 +37,9 @@ export default function App() {
     return [
       {
         id: "1",
-        name: "Welcome Offer",
-        content: "Hello [Name], welcome to our premium service. We have an exclusive 20% discount waiting for you!",
+        name: "عرض ترحيبي (Welcome Offer)",
+        content: "أهلاً بك يا [Name]، يسعدنا تواصلك معنا ونقدم لك خصماً حصرياً 20% على خدماتنا!",
+        color: "purple",
       },
     ];
   });
@@ -448,9 +449,9 @@ CREATE POLICY "Users can view own logs" ON user_activity_logs FOR SELECT USING (
               customers={customers} 
               templates={templates} 
               showAdvancedTabs={showAdvancedTabs}
-              onUpdateStatus={(id, status) => {
-                setCustomers(prev => prev.map(c => c.id === id ? { ...c, status } : c));
-                logActivity('STATUS_UPDATED', { customerId: id, newStatus: status });
+              onUpdateStatus={(id, status, extra) => {
+                setCustomers(prev => prev.map(c => c.id === id ? { ...c, status, ...(extra || {}) } : c));
+                logActivity('STATUS_UPDATED', { customerId: id, newStatus: status, ...(extra || {}) });
               }}
               onAddCustomer={(customer) => {
                 setCustomers(prev => [customer, ...prev]);

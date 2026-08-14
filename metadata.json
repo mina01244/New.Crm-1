@@ -1,6 +1,6 @@
 {
   "name": " CRM.Copy ",
-  "description": "",
+  "description": "WhatsApp CRM with customized message templates, color-coded status tracking, and customer management.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
