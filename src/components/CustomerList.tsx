@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Customer, MessageTemplate } from "../types";
-import { Send, Phone, User, Search, ExternalLink, XCircle, Plus, X } from "lucide-react";
+import { Send, Phone, User, Search, ExternalLink, XCircle, Plus, X, Copy, Check } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "../lib/utils";
 import { logActivity } from "../lib/supabase";
@@ -26,6 +26,7 @@ export function CustomerList({
   const [actionCustomer, setActionCustomer] = useState<Customer | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const [newCustomer, setNewCustomer] = useState({ name: "", phone: "", amount: "" });
+  const [copiedTemplate, setCopiedTemplate] = useState(false);
 
   // If advanced tabs are disabled, ensure we aren't stuck on them
   if (!showAdvancedTabs && (activeTab === "completed" || activeTab === "canceled")) {
@@ -124,18 +125,40 @@ export function CustomerList({
               <Search className="w-4 h-4" />
             </div>
           </div>
-          <select
-            value={templateIds[activeTab]}
-            onChange={(e) => setTemplateIds(prev => ({ ...prev, [activeTab]: e.target.value }))}
-            className="w-full sm:w-auto bg-slate-50 border border-slate-200 text-slate-600 text-xs rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 cursor-pointer font-medium"
-          >
-            <option value="">No Template (Empty)</option>
-            {templates.map((t) => (
-              <option key={t.id} value={t.id}>
-                Use: {t.name}
-              </option>
-            ))}
-          </select>
+          <div className="flex items-center gap-1.5 w-full sm:w-auto">
+            <select
+              value={templateIds[activeTab]}
+              onChange={(e) => setTemplateIds(prev => ({ ...prev, [activeTab]: e.target.value }))}
+              className="w-full sm:w-auto bg-slate-50 border border-slate-200 text-slate-600 text-xs rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 cursor-pointer font-medium"
+            >
+              <option value="">No Template (Empty)</option>
+              {templates.map((t) => (
+                <option key={t.id} value={t.id}>
+                  Use: {t.name}
+                </option>
+              ))}
+            </select>
+            {templateIds[activeTab] && (
+              <button
+                onClick={() => {
+                  const t = templates.find(item => item.id === templateIds[activeTab]);
+                  if (t) {
+                    navigator.clipboard.writeText(t.content);
+                    setCopiedTemplate(true);
+                    setTimeout(() => setCopiedTemplate(false), 2000);
+                  }
+                }}
+                className="p-2 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-600 rounded-lg transition-colors"
+                title="نسخ نص القالب المحدد"
+              >
+                {copiedTemplate ? (
+                  <Check className="w-4 h-4 text-emerald-600" />
+                ) : (
+                  <Copy className="w-4 h-4 text-slate-500" />
+                )}
+              </button>
+            )}
+          </div>
           <div className="flex items-center gap-2">
             <span className="text-xs text-slate-500 font-medium">Code:</span>
             <div className="relative">
